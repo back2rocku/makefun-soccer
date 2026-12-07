@@ -64,7 +64,8 @@ function reactToEvents(events) {
     effects.burstGoal(scorerTeam ?? TEAM_FOX, world.state.ball);
     if (scorerTeam === TEAM_FOX) audio.crowdCheer();
     else audio.crowdGroan();
-    announce(`Goal. Solar Foxes ${world.state.score[0]}, Midnight Owls ${world.state.score[1]}.`);
+    const scorer = world.state.players[world.state.lastScorer];
+    announce(`Goal by ${scorer ? scorer.name : 'a striker'}. Solar Foxes ${world.state.score[0]}, Midnight Owls ${world.state.score[1]}.`);
   }
   if (events & EVENT_SHOT) audio.kickShoot();
   else if (events & EVENT_PASS || events & EVENT_KICK) audio.kickPass();
